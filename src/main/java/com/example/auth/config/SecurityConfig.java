@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -15,9 +16,15 @@ public class SecurityConfig {
 
         http
             .csrf(csrf -> csrf.disable())
+
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(
+                    SessionCreationPolicy.STATELESS
+                )
+            )
+
             .authorizeHttpRequests(auth -> auth
 
-                // Temporary access for DMS authentication testing
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/itms/token"
@@ -27,6 +34,12 @@ public class SecurityConfig {
                     HttpMethod.POST,
                     "/api/itms/token/refresh"
                 ).permitAll()
+
+                .requestMatchers(
+                	    HttpMethod.POST,
+                	    "/api/itms/documents/view",
+                	    "/api/itms/documents/view/download"
+                	).permitAll()
 
                 .anyRequest().authenticated()
             );

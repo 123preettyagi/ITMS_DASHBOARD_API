@@ -8,25 +8,6 @@ import org.springframework.web.client.RestTemplate;
 
 import java.time.Duration;
 
-/* 
-@Configuration
-@EnableConfigurationProperties(ItmsProperties.class)
-public class HttpClientConfig {
-
-    @Bean
-    public RestTemplate restTemplate(
-            RestTemplateBuilder builder,
-            ItmsProperties props) {
-
-        return builder
-                .connectTimeout(Duration.ofMillis(
-                        props.getConnectTimeoutMs()))
-                .readTimeout(Duration.ofMillis(
-                        props.getReadTimeoutMs()))
-                .build();
-    }
-} */
-
 
 @Configuration
 @EnableConfigurationProperties(ItmsProperties.class)
